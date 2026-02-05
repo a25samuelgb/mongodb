@@ -1,0 +1,108 @@
+// 1. Insertar 2 clientes y 3 pedidos.
+db.clientes.insertMany([
+    {
+        "idCliente": 1,
+        "nombre": "Paco",
+        "emails": [
+            {email1: "email1_paco@gmail.com"},
+            {email2: "email2_paco@hotmail.com"}
+        ],
+        "direcciones": [
+            {direccion1: "Dirección 1 de Paco"},
+            {direccion2: "Dirección 2 de Paco"}
+        ]
+    },
+    {
+        "idCliente": 2,
+        "nombre": "Manuela",
+        "emails": [
+            {email1: "email1_manuela@gmail.com"},
+            {email2: "email2_manuela@hotmail.com"}
+        ],
+        "direcciones": [
+            {direccion1: "Dirección 1 de Manuela"},
+            {direccion2: "Dirección 2 de Manuela"}
+        ]
+    }
+])
+db.pedidos.insertMany([
+    {
+        "idPedido": 1,
+        "idCliente": 1,
+        "fecha": new ISODate(),
+        "lineas": [
+            {
+                "sku": "A1",
+                "nombre": "Camiseta",
+                "cantidad": 3,
+                "precio": 30
+            },
+            {
+                "sku": "B1",
+                "nombre": "Chaqueta",
+                "cantidad": 2,
+                "precio": 40
+            }
+        ]
+    },
+    {
+        "idPedido": 2,
+        "idCliente": 2,
+        "fecha": new ISODate(),
+        "lineas": [
+            {
+                "sku": "C1",
+                "nombre": "Pantalón",
+                "cantidad": 4,
+                "precio": 50
+            },
+            {
+                "sku": "A2",
+                "nombre": "Gorra",
+                "cantidad": 1,
+                "precio": 15
+            }
+        ]
+    },
+    {
+        "idPedido": 3,
+        "idCliente": 1,
+        "fecha": new ISODate(),
+        "lineas": [
+            {
+                "sku": "B2",
+                "nombre": "Camiseta",
+                "cantidad": 4,
+                "precio": 40
+            },
+            {
+                "sku": "C2",
+                "nombre": "Pulsera",
+                "cantidad": 2,
+                "precio": 10
+            }
+        ]
+    }
+])
+
+
+
+
+
+// 3. Pedidos con cantidad > 100 
+db.pedidos.aggregate([
+    {
+        $project: {
+            _id: 0,
+            idPedido: 1,
+            idCliente: 1,
+            fecha: 1,
+            estado: 1, cantidadTotal { $sum: "$lineas.cantidad" }
+        }
+    },
+    {
+        $match: {
+            cantidadTotal: { $gt: 100 }
+        }
+    }
+])

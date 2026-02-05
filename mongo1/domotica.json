@@ -1,0 +1,62 @@
+// 1. Insertar 3 mediciones con fechas distintas.
+db.mediciones.insertMany([
+    {
+        "sensorId": 1,
+        "ts": new ISODate(),
+        "tipo": ["temp"],
+        "valor": 2,
+        "ubicacion": "Urdilde"
+    },
+    {
+        "sensorId": 2,
+        "ts": new ISODate(),
+        "tipo": ["hum"],
+        "valor": 6,
+        "ubicacion": "A retén"
+    },
+    {
+        "sensorId": 3,
+        "ts": new ISODate(),
+        "tipo": ["hum"],
+        "valor": 5,
+        "ubicacion": "Carcacía"
+    }
+])
+
+
+
+
+
+// 2. Consultar por sensorId y rango ts (últimas 24h).
+db.mediciones.find({
+    $and: [
+        { "sensorId": 1 },
+        { "ts": {$lt: ISODate("2026-01-21")}}
+    ],
+})
+
+
+
+
+
+// 3. Consultar mediciones por encima de umbral.
+db.mediciones.find({"valor": {$gt: 4}})
+
+
+
+
+
+// 4. Corregir mediciones erróneas (updateMany).
+db.mediciones.updateMany(
+    {"valor": {$lte: 5}},
+    {$inc: {"valor": 1}}    
+)
+
+
+
+
+
+// 5. Eliminar mediciones anteriores a una fecha (deleteMany).
+db.mediciones.deleteMany(
+    {"ts": {$lt: ISODate("2026-01-24")}}
+)
