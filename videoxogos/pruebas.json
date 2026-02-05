@@ -1,0 +1,44 @@
+db.partidas.insertMany([
+    {
+        "xogador": "Mario",
+        "xogo": "Space Invaders",
+        "puntuacion": 1200,
+        "duracion": 15,
+        "nivel": 3
+    },
+    {
+        "xogador": "Rosalía",
+        "xogo": "League of Legends",
+        "puntuacion": 1500,
+        "duracion": 15,
+        "nivel": 3
+    }
+    {
+        "xogador": "Mario",
+        "xogo": "Space Invaders",
+        "puntuacion": 1200,
+        "duracion": 15,
+        "nivel": 3
+    }
+    {
+        "xogador": "Mario",
+        "xogo": "Space Invaders",
+        "puntuacion": 1200,
+        "duracion": 15,
+        "nivel": 3
+    }
+    {
+        "xogador": "Mario",
+        "xogo": "Space Invaders",
+        "puntuacion": 1200,
+        "duracion": 15,
+        "nivel": 3
+    }
+    {
+        "xogador": "Mario",
+        "xogo": "Space Invaders",
+        "puntuacion": 1200,
+        "duracion": 15,
+        "nivel": 3
+    }
+])
